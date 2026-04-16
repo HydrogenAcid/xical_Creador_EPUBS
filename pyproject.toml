@@ -1,0 +1,13 @@
+[project]
+name = "creador-de-epubs"
+version = "0.1.0"
+description = "Herramienta local para convertir textos de estudio en EPUBs bilingues."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Codex" }
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"

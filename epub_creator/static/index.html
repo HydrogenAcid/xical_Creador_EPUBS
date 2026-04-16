@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Xical</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="grain"></div>
+    <main class="shell">
+      <section class="hero panel">
+        <div class="eyebrow">Xical</div>
+        <h1>Convierte texto en EPUBs para estudiar</h1>
+        <p class="lede">
+          Herramienta personal para crear libros de estudio en EPUB a partir de
+          texto en frances, aleman y mandarin. En mandarin, escribe primero el
+          pinyin y despues el espanol. Separa por parrafos para que se vea mejor.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="ghost-button" data-open-dialog="guide-dialog">Ver instrucciones</button>
+        </div>
+        <div class="hero-grid">
+          <article class="mini-card">
+            <h2>Idiomas</h2>
+            <p>Puedes crear libros de estudio a partir de texto en frances, aleman y mandarin.</p>
+          </article>
+          <article class="mini-card">
+            <h2>Mandarin</h2>
+            <p>En cada bloque, pon primero el pinyin y despues el espanol para que el apoyo quede claro.</p>
+          </article>
+          <article class="mini-card">
+            <h2>Parrafos</h2>
+            <p>Separa el texto por parrafos para que el EPUB tenga divisiones visuales mas limpias.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <form id="generator-form" class="panel form-panel">
+          <div class="form-head">
+            <div>
+              <div class="eyebrow">Nuevo capitulo</div>
+              <h2>Generar EPUB</h2>
+            </div>
+            <div class="badge">Xical</div>
+          </div>
+
+          <label>
+            <span>Idioma</span>
+            <select name="language">
+              <option value="mandarin">Mandarin</option>
+              <option value="french">Frances</option>
+              <option value="german">Aleman</option>
+            </select>
+          </label>
+
+          <div class="grid two">
+            <label>
+              <span>Titulo del libro</span>
+              <input type="text" name="book_title" value="Mandarin principal" required />
+            </label>
+            <label>
+              <span>ID del libro</span>
+              <input type="text" name="book_id" value="mandarin-principal" />
+            </label>
+          </div>
+
+          <div class="grid two">
+            <label>
+              <span>Titulo del texto</span>
+              <input type="text" name="chapter_title" value="Texto 1" required />
+            </label>
+            <div class="info-card">
+              <span class="info-label">Estructura</span>
+              <p>Usa bloques por parrafo. En mandarin: primera linea pinyin, segunda linea espanol.</p>
+            </div>
+          </div>
+
+          <label>
+            <span>Texto original</span>
+            <textarea
+              name="source_text"
+              placeholder="Pega aqui el texto y separa los parrafos con una linea en blanco."
+              required
+            ></textarea>
+          </label>
+
+          <label>
+            <span>Apoyo de estudio</span>
+            <textarea
+              name="manual_support"
+              class="secondary-textarea"
+              placeholder="Haz un bloque por cada parrafo. En mandarin: primera linea pinyin, segunda linea espanol. En frances y aleman: significado en espanol y notas si quieres."
+            ></textarea>
+          </label>
+
+          <label class="checkbox">
+            <input type="checkbox" name="persist" checked />
+            <span>Guardar este texto dentro del libro para que el proximo EPUB ya lo incluya</span>
+          </label>
+
+          <div class="actions">
+            <button type="submit">Generar EPUB</button>
+            <p id="status" class="status">Listo para crear tu libro de estudio.</p>
+          </div>
+        </form>
+
+        <aside class="panel library-panel">
+          <div class="form-head">
+            <div>
+              <div class="eyebrow">Biblioteca</div>
+              <h2>Libros guardados</h2>
+            </div>
+          </div>
+          <div id="books" class="book-list">
+            <p class="empty">Aun no hay libros guardados.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <dialog id="guide-dialog" class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">Instrucciones</div>
+          <h2>Como preparar el texto</h2>
+        </div>
+        <button type="button" class="close-button" data-close-dialog="guide-dialog">Cerrar</button>
+      </div>
+
+      <div class="modal-copy">
+        <p>Xical te deja crear libros de estudio en EPUB a partir de texto en frances, aleman y mandarin. Para que se visualice bien, divide el contenido por parrafos.</p>
+      </div>
+
+      <div class="paste-grid">
+        <section class="example-card">
+          <h3>Texto original</h3>
+          <p class="example-caption">Un bloque por parrafo</p>
+          <pre>Parrafo 1 del texto original.
+
+Parrafo 2 del texto original.</pre>
+        </section>
+        <section class="example-card">
+          <h3>Apoyo de estudio</h3>
+          <p class="example-caption">Mismo numero de bloques y mismo orden</p>
+          <pre>ni3 hao3
+hola
+
+wo3 xiang3 xue2 xi2...
+quiero estudiar chino</pre>
+        </section>
+      </div>
+
+      <section class="tips-card">
+        <h3>Consejos rapidos</h3>
+        <ul>
+          <li>Usa un libro por idioma para mantener tu estudio ordenado.</li>
+          <li>Divide el texto en parrafos cortos.</li>
+          <li>En mandarin, escribe pinyin primero y espanol despues.</li>
+          <li>Si un bloque se ve largo, separalo en dos parrafos.</li>
+        </ul>
+      </section>
+    </dialog>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
